@@ -107,7 +107,7 @@ func New(name, issuer, clientID, clientSecret, redirectURI string, scopes []stri
 		name:             name,
 		userInfoMapper:   userInfoMapper,
 		generateVerifier: oauth2.GenerateVerifier,
-		options:          []rp.Option{rp.WithHTTPClient(client)},
+		options:          []rp.Option{rp.WithHTTPClient(client), rp.WithSigningAlgsFromDiscovery()},
 	}
 	for _, option := range options {
 		option(provider)
