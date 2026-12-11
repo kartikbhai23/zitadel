@@ -149,6 +149,7 @@ export class OwnedProjectDetailComponent implements OnInit {
       .catch((error) => {
         console.error(error);
         this.toast.showError(error);
+        this.router.navigate(['/projects']);
       });
 
     this.loadMembers();
