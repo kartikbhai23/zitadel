@@ -91,6 +91,7 @@ export const ThemeWrapper = ({ children, branding }: Props) => {
       switch (branding.themeMode) {
         case ThemeMode.LIGHT:
           document.documentElement.classList.remove("dark");
+          document.documentElement.style.colorScheme = "light";
           try {
             localStorage.setItem("cp-theme", "light");
           } catch {
@@ -100,6 +101,7 @@ export const ThemeWrapper = ({ children, branding }: Props) => {
           break;
         case ThemeMode.DARK:
           document.documentElement.classList.add("dark");
+          document.documentElement.style.colorScheme = "dark";
           try {
             localStorage.setItem("cp-theme", "dark");
           } catch {
@@ -110,6 +112,7 @@ export const ThemeWrapper = ({ children, branding }: Props) => {
         case ThemeMode.AUTO:
         case ThemeMode.UNSPECIFIED:
         default:
+          document.documentElement.style.colorScheme = "";
           setNextTheme("system");
           break;
       }
