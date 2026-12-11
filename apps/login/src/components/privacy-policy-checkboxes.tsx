@@ -12,12 +12,18 @@ type Props = {
   onChange: (allAccepted: boolean) => void;
 };
 
+type Props = {
+  legal: LegalAndSupportSettings;
+  onChange: (allAccepted: boolean) => void;
+  requirePrivacyPolicyAcceptance?: boolean;
+};
+
 type AcceptanceState = {
   tosAccepted: boolean;
   privacyPolicyAccepted: boolean;
 };
 
-export function PrivacyPolicyCheckboxes({ legal, onChange }: Props) {
+export function PrivacyPolicyCheckboxes({ legal, onChange, requirePrivacyPolicyAcceptance = true }: Props) {
   const locale = useLocale();
   const [acceptanceState, setAcceptanceState] = useState<AcceptanceState>({
     tosAccepted: false,
@@ -30,7 +36,7 @@ export function PrivacyPolicyCheckboxes({ legal, onChange }: Props) {
   // Helper function to check if all required checkboxes are accepted
   const checkAllAccepted = (newState: AcceptanceState) => {
     const hasTosLink = !!tosLink;
-    const hasPrivacyLink = !!privacyPolicyLink;
+    const hasPrivacyLink = !!privacyPolicyLink && requirePrivacyPolicyAcceptance;
 
     // Check that all required checkboxes are accepted
     return (!hasTosLink || newState.tosAccepted) && (!hasPrivacyLink || newState.privacyPolicyAccepted);
@@ -89,20 +95,22 @@ export function PrivacyPolicyCheckboxes({ legal, onChange }: Props) {
       )}
       {privacyPolicyLink && (
         <div className="mt-4 flex items-center">
-          <Checkbox
-            className="mr-4"
-            checked={acceptanceState.privacyPolicyAccepted}
-            value={"privacypolicy"}
-            onChangeVal={(checked: boolean) => {
-              const newState = {
-                ...acceptanceState,
-                privacyPolicyAccepted: checked,
-              };
-              setAcceptanceState(newState);
-              onChange(checkAllAccepted(newState));
-            }}
-            data-testid="privacy-policy-checkbox"
-          />
+          {requirePrivacyPolicyAcceptance && (
+            <Checkbox
+              className="mr-4"
+              checked={acceptanceState.privacyPolicyAccepted}
+              value={"privacypolicy"}
+              onChangeVal={(checked: boolean) => {
+                const newState = {
+                  ...acceptanceState,
+                  privacyPolicyAccepted: checked,
+                };
+                setAcceptanceState(newState);
+                onChange(checkAllAccepted(newState));
+              }}
+              data-testid="privacy-policy-checkbox"
+            />
+          )}
 
           <div className="mr-4 w-[28rem]">
             <p className="text-text-light-500 dark:text-text-dark-500 text-sm">
