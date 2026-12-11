@@ -239,6 +239,8 @@ message MFAProvidersText {
     string choose_other = 1 [(validate.rules).string = {max_len: 500}];
     string otp = 2 [(validate.rules).string = {max_len: 200}];
     string u2f = 3 [(validate.rules).string = {max_len: 200}];
+    string otp_sms = 4 [(validate.rules).string = {max_len: 200}];
+    string otp_email = 5 [(validate.rules).string = {max_len: 200}];
 }
 
 message VerifyMFAOTPScreenText {
