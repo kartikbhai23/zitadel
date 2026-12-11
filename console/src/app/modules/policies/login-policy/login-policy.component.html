@@ -448,7 +448,7 @@
         <cnsl-label>{{ 'POLICY.DATA.DEFAULTREDIRECTURI' | translate }}</cnsl-label>
         <input
           cnslInput
-          placeholder="https://"
+          [placeholder]="origin + '/ui/console'"
           [(ngModel)]="loginData.defaultRedirectUri"
           [disabled]="
             ([

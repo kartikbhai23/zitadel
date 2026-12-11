@@ -40,6 +40,7 @@ const minValueValidator = (minValue: number) => (control: AbstractControl) => {
   standalone: false,
 })
 export class LoginPolicyComponent implements OnInit, OnDestroy {
+  public origin: string = window.location.origin;
   public LoginMethodComponentType: any = LoginMethodComponentType;
   public passwordlessTypes: Array<PasswordlessType> = [
     PasswordlessType.PASSWORDLESS_TYPE_NOT_ALLOWED,
