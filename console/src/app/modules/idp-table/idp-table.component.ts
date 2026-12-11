@@ -54,7 +54,7 @@ export class IdpTableComponent implements OnInit, OnDestroy {
   public IDPOwnerType: any = IDPOwnerType;
   public IDPState: any = IDPState;
   public ProviderType: any = ProviderType;
-  public displayedColumns: string[] = ['availability', 'name', 'type', 'creationDate', 'changeDate', 'actions'];
+  public displayedColumns: string[] = ['availability', 'id', 'name', 'type', 'creationDate', 'changeDate', 'actions'];
   @Output() public changedSelection: EventEmitter<Array<Provider.AsObject>> = new EventEmitter();
 
   public idps: IDPLoginPolicyLink.AsObject[] = [];
